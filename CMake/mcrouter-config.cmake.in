@@ -20,8 +20,10 @@ find_dependency(Boost COMPONENTS context filesystem program_options regex system
 find_dependency(OpenSSL)
 find_dependency(PkgConfig)
 find_dependency(ZLIB)
-find_dependency(double-conversion CONFIG)
+# FindLibEvent.cmake is installed next to this file.
+list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}")
 find_dependency(LibEvent MODULE)
+list(POP_FRONT CMAKE_MODULE_PATH)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   pkg_check_modules(SYSTEMD REQUIRED IMPORTED_TARGET libsystemd)
 endif()

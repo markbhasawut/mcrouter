@@ -570,8 +570,17 @@ configure_package_config_file(
   INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/mcrouter
 )
 
+# mcrouter-config.cmake calls find_dependency(LibEvent MODULE), so ship the
+# Find module this build used (fbcode_builder/CMake in either source layout).
+find_file(MCROUTER_FIND_LIBEVENT_MODULE FindLibEvent.cmake
+  PATHS ${CMAKE_MODULE_PATH} NO_DEFAULT_PATH)
+if(NOT MCROUTER_FIND_LIBEVENT_MODULE)
+  message(FATAL_ERROR "FindLibEvent.cmake not found in CMAKE_MODULE_PATH")
+endif()
+
 install(
   FILES ${CMAKE_CURRENT_BINARY_DIR}/mcrouter-config.cmake
+        ${MCROUTER_FIND_LIBEVENT_MODULE}
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/mcrouter
 )
 
